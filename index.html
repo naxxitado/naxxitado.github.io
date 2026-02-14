@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi niña 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background-image: url("fondo.png");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: white;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+}
+
+/* Oscurecer fondo estilo película */
+body::before {
+    content: "";
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+    z-index:-1;
+}
+
+/* Carta */
+.carta {
+    background: rgba(150,150,150,0.85);
+    color: black;
+    width: 70%;
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px black;
+    text-align: center;
+}
+
+/* Foto */
+#foto {
+    width: 220px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px red;
+    margin-bottom: 15px;
+}
+
+/* Título */
+h1 {
+    color: red;
+    text-shadow: 0 0 10px red;
+}
+
+/* Corazones */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+    <img id="foto" src="novia.jpeg">
+    <h1>Mi niña ❤️</h1>
+
+    <p>Querida Emily,</p>
+
+    <p>
+    No sabes lo feliz que me haces cada día. A veces pienso que el mundo se detuvo el día que entraste en mi vida, porque desde entonces todo se siente diferente, más bonito, más real.  
+    Cada sonrisa tuya es mi debilidad, cada mensaje tuyo es mi felicidad, y cada pensamiento sobre ti me recuerda lo afortunado que soy.
+    </p>
+
+    <p>
+    No quiero a nadie más, no quiero otro amor, solo quiero escribir nuestra historia contigo.  
+    Mi niña, ¿quieres ser mi novia oficialmente y quedarte conmigo para siempre?
+    </p>
+
+    <p>
+    Con todo mi corazón,<br>
+    Tu niño 💖
+    </p>
+</div>
+
+<script>
+// Lluvia de corazones rojos y negros
+for(let i=0; i<200; i++){
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = (Math.random() > 0.5) ? "❤️" : "🖤";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = (Math.random()*3+2) + "s";
+    h.style.fontSize = (Math.random()*25+10) + "px";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
